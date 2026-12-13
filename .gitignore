@@ -6,6 +6,7 @@ dist/
 release/
 out/
 artifacts/
+build/icons/icon.iconset/
 *.dmg
 *.exe
 *.AppImage
