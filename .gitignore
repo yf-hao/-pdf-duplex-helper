@@ -9,6 +9,7 @@ artifacts/
 *.dmg
 *.exe
 *.AppImage
+*.deb
 
 # Local documents used for testing
 docs/

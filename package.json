@@ -7,5 +7,5 @@
   "scripts": { "start": "electron .", "build": "electron-builder" },
   "dependencies": { "pdf-lib": "^1.17.1", "pdfjs-dist": "^4.10.38" },
   "devDependencies": { "electron": "^33.2.1", "electron-builder": "^25.1.8" },
-  "build": { "appId": "com.autoprint.pdfduplex", "productName": "PDF 双面打印助手", "files": ["src/**/*", "package.json", "node_modules/pdf-lib/**/*", "node_modules/pdfjs-dist/**/*"], "mac": { "target": ["dmg"] }, "win": { "target": ["nsis"] }, "linux": { "target": ["AppImage"] } }
+  "build": { "appId": "com.autoprint.pdfduplex", "productName": "PDF 双面打印助手", "files": ["src/**/*", "package.json", "node_modules/pdf-lib/**/*", "node_modules/pdfjs-dist/**/*"], "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "minimumSystemVersion": "10.15.0", "identity": null }, "win": { "target": ["nsis"] }, "linux": { "target": ["deb"], "category": "Utility", "maintainer": "yf-hao" } }
 }
