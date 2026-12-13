@@ -1,24 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3478F6"/>
-      <stop offset="1" stop-color="#1552C8"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FF4147"/>
+      <stop offset="1" stop-color="#D90E20"/>
     </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#0A2D72" flood-opacity=".28"/>
-    </filter>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF"/>
+      <stop offset="1" stop-color="#FFE8E8"/>
+    </linearGradient>
   </defs>
-  <rect x="32" y="32" width="960" height="960" rx="218" fill="url(#bg)"/>
-  <g filter="url(#shadow)">
-    <path d="M300 174h278l154 154v492a54 54 0 0 1-54 54H300a54 54 0 0 1-54-54V228a54 54 0 0 1 54-54z" fill="#fff"/>
-    <path d="M578 174v112a42 42 0 0 0 42 42h112" fill="#DCE9FF"/>
-    <path d="M578 174v112a42 42 0 0 0 42 42h112" fill="none" stroke="#B8D0FF" stroke-width="12" stroke-linejoin="round"/>
-  </g>
-  <path d="M356 426h252M356 502h180" fill="none" stroke="#A8BFEA" stroke-width="34" stroke-linecap="round"/>
-  <g fill="none" stroke="#2467E8" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M357 681a137 137 0 0 1 230-92"/>
-    <path d="m565 548 32 48 51-24"/>
-    <path d="M611 711a137 137 0 0 1-230 92"/>
-    <path d="m403 844-32-48-51 24"/>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
+  <text x="72" y="600" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="226" font-weight="700" letter-spacing="-14">PDF</text>
+  <g fill="none" stroke="url(#stroke)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M660 470a128 128 0 0 1 210-76"/>
+    <path d="m824 347 54 45-57 26"/>
+    <path d="M884 548a128 128 0 0 1-210 76"/>
+    <path d="m720 671-54-45 57-26"/>
   </g>
 </svg>
