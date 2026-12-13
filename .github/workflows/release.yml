@@ -18,15 +18,15 @@ jobs:
         include:
           - name: Windows installer
             os: windows-latest
-            command: npm run build -- --win nsis
+            command: npm run build -- --win nsis --publish never
             artifact: '*.exe'
           - name: macOS universal DMG
             os: macos-26
-            command: npm run build -- --mac dmg --universal
+            command: npm run build -- --mac dmg --universal --publish never
             artifact: '*.dmg'
           - name: Ubuntu Debian package
             os: ubuntu-latest
-            command: npm run build -- --linux deb
+            command: npm run build -- --linux deb --publish never
             artifact: '*.deb'
     steps:
       - name: Check out source
