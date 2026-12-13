@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF 双面打印助手</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><div><h1>PDF 双面打印助手</h1><p>分两次打印，轻松完成手动双面打印</p></div><div class="head-actions"><button id="add" class="primary">添加 PDF</button><button id="preview-all" class="secondary">预览</button><button id="print-all" class="primary">打印偶数页</button><button id="print-duplex" class="primary">打印</button><button id="save-as" class="primary">另存为</button></div></header>
+    <section class="hint"><b>打印方式</b><span>每份文件先打印偶数页；纸张翻面后，再点该文件的“继续打印”打印奇数页。奇数页 PDF 会自动补一张空白页。</span></section>
+    <section id="empty" class="empty">还没有添加 PDF 文件</section>
+    <section id="files" class="files"></section>
+    <footer>文件仅在本机处理。原始 PDF 不会被修改。</footer>
+  </main>
+  <dialog id="preview"><div class="preview-head"><strong id="preview-title">PDF 预览</strong><span class="preview-right"><span id="preview-count"></span><button id="close-preview" class="remove" aria-label="关闭">×</button></span></div><iframe title="PDF 预览"></iframe></dialog>
+  <dialog id="print-review"><div class="preview-head"><strong id="print-review-title">打印前预览</strong><span id="print-review-count"></span></div><iframe title="本轮打印内容预览"></iframe><div class="review-actions"><button id="cancel-print" class="secondary">取消</button><button id="confirm-print" class="primary">确认并打开打印窗口</button></div></dialog>
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>

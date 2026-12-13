@@ -1,0 +1,2 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('pdfApp', { choose: () => ipcRenderer.invoke('choose-pdfs'), inspect: paths => ipcRenderer.invoke('inspect-pdfs', paths), read: filePath => ipcRenderer.invoke('read-pdf', filePath), prepareBatch: documents => ipcRenderer.invoke('prepare-batch', documents), createPrintSubset: options => ipcRenderer.invoke('create-print-subset', options), saveBatchAs: filePath => ipcRenderer.invoke('save-batch-as', filePath), print: options => ipcRenderer.invoke('print-pdf', options) });

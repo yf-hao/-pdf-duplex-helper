@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Packaged application output
+dist/
+release/
+out/
+artifacts/
+*.dmg
+*.exe
+*.AppImage
+
+# Local documents used for testing
+docs/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+*.tmp
+
+# Local machine and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local secrets/configuration
+.env
+.env.*
+!.env.example
