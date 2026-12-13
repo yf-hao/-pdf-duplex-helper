@@ -10,14 +10,11 @@
     </linearGradient>
   </defs>
   <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
-  <text x="70" y="613" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="232" font-weight="700" letter-spacing="-16">PDF</text>
-  <g fill="none" stroke="url(#stroke)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M656 494a151 151 0 0 1 244-95"/>
-    <path d="m841 365 60 34-55 42"/>
-    <path d="M900 548a151 151 0 0 1-244 95"/>
-    <path d="m715 677-60-34 55-42"/>
+  <g fill="none" stroke="url(#stroke)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 420c90-190 430-190 524 0"/>
+    <path d="m714 382 64 48 34-73"/>
+    <path d="M774 604c-94 190-434 190-524 0"/>
+    <path d="m310 642-64-48-34 73"/>
   </g>
-  <path d="M743 420h94l42 42v152H743a16 16 0 0 1-16-16V436a16 16 0 0 1 16-16z" fill="#fff"/>
-  <path d="M837 420v34a8 8 0 0 0 8 8h34" fill="none" stroke="#F21F2F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M753 499h74M753 535h61" fill="none" stroke="#F21F2F" stroke-width="12" stroke-linecap="round"/>
+  <text x="512" y="584" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="270" font-weight="700" letter-spacing="-14">PDF</text>
 </svg>
