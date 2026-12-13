@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0" stop-color="#FF4147"/>
-      <stop offset="1" stop-color="#D90E20"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF4248"/>
+      <stop offset="1" stop-color="#D70B1C"/>
     </linearGradient>
     <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#FFF"/>
@@ -10,11 +10,14 @@
     </linearGradient>
   </defs>
   <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
-  <text x="72" y="600" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="226" font-weight="700" letter-spacing="-14">PDF</text>
-  <g fill="none" stroke="url(#stroke)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M660 470a128 128 0 0 1 210-76"/>
-    <path d="m824 347 54 45-57 26"/>
-    <path d="M884 548a128 128 0 0 1-210 76"/>
-    <path d="m720 671-54-45 57-26"/>
+  <text x="70" y="613" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="232" font-weight="700" letter-spacing="-16">PDF</text>
+  <g fill="none" stroke="url(#stroke)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M656 494a151 151 0 0 1 244-95"/>
+    <path d="m841 365 60 34-55 42"/>
+    <path d="M900 548a151 151 0 0 1-244 95"/>
+    <path d="m715 677-60-34 55-42"/>
   </g>
+  <path d="M743 420h94l42 42v152H743a16 16 0 0 1-16-16V436a16 16 0 0 1 16-16z" fill="#fff"/>
+  <path d="M837 420v34a8 8 0 0 0 8 8h34" fill="none" stroke="#F21F2F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M753 499h74M753 535h61" fill="none" stroke="#F21F2F" stroke-width="12" stroke-linecap="round"/>
 </svg>
