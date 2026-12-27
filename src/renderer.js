@@ -42,8 +42,7 @@ async function rasterize(doc) {
 async function prepareCombined(paths) {
   const items = [];
   for (const filePath of paths) {
-    const doc = documents.get(filePath);
-    items.push({ pages: await rasterize(doc) });
+    items.push({ path: filePath });
   }
   return window.pdfApp.prepareBatch(items);
 }
@@ -54,13 +53,15 @@ function draw() {
   const signature = JSON.stringify([...documents.keys()]);
   if (batch && batch.signature !== signature) batch = null;
   printButton.disabled = documents.size === 0 || printing;
-  printButton.textContent = printing ? '正在准备打印…' : batch?.next === 'odd' ? '打印奇数页' : '打印偶数页';
+  const printOdd = document.querySelector('#print-odd').checked;
+  printButton.textContent = printing ? '正在准备打印…' : printOdd ? '打印奇数页' : '打印偶数页';
   const duplexButton = document.querySelector('#print-duplex');
   duplexButton.disabled = documents.size === 0 || printing || Boolean(pendingPrint);
   const saveButton = document.querySelector('#save-as');
   saveButton.disabled = documents.size === 0 || printing || saving || Boolean(pendingPrint);
   saveButton.textContent = saving ? '正在生成…' : '另存为';
-  for (const doc of documents.values()) {
+  const orderedDocs = [...documents.values()];
+  for (const [index, doc] of orderedDocs.entries()) {
     const card = document.createElement('article'); card.className = 'file';
     const icon = document.createElement('div'); icon.className = 'icon'; icon.textContent = 'PDF';
     const meta = document.createElement('div'); meta.className = 'meta';
@@ -68,9 +69,21 @@ function draw() {
     const sub = document.createElement('div'); sub.className = 'sub'; sub.textContent = `${doc.pages} 页${doc.pages % 2 ? ' · 将补充空白页' : ''}`;
     meta.append(name, sub);
     const view = document.createElement('button'); view.className = 'remove'; view.title = '预览'; view.textContent = '预览'; view.onclick = () => showPreview(doc);
+    const up = document.createElement('button'); up.className = 'order-button'; up.type = 'button'; up.textContent = '↑'; up.title = '上移'; up.setAttribute('aria-label', `上移 ${doc.name}`); up.disabled = index === 0; up.onclick = () => moveDocument(doc.path, -1);
+    const down = document.createElement('button'); down.className = 'order-button'; down.type = 'button'; down.textContent = '↓'; down.title = '下移'; down.setAttribute('aria-label', `下移 ${doc.name}`); down.disabled = index === orderedDocs.length - 1; down.onclick = () => moveDocument(doc.path, 1);
     const remove = document.createElement('button'); remove.className = 'remove'; remove.title = '移除'; remove.textContent = '×'; remove.onclick = () => { documents.delete(doc.path); draw(); };
-    card.append(icon, meta, view, remove); list.append(card);
+    card.append(icon, meta, view, up, down, remove); list.append(card);
   }
+}
+function moveDocument(path, offset) {
+  const entries = [...documents.entries()];
+  const from = entries.findIndex(([key]) => key === path);
+  const to = from + offset;
+  if (from < 0 || to < 0 || to >= entries.length) return;
+  [entries[from], entries[to]] = [entries[to], entries[from]];
+  documents.clear();
+  for (const [key, doc] of entries) documents.set(key, doc);
+  draw();
 }
 function showPreview(doc) {
   document.querySelector('#preview-title').textContent = doc.name;
@@ -106,12 +119,13 @@ async function printAll() {
   try {
     if (!batch.file) batch.file = await prepareCombined(paths);
     const total = batch.file.printablePages;
-    const parity = batch.next === 'even' ? 1 : 0;
+    const parity = document.querySelector('#print-odd').checked ? 0 : 1;
     const pageIndices = [];
     for (let page = parity; page < total; page += 2) pageIndices.push(page);
     const subset = await window.pdfApp.createPrintSubset({ pdfPath: batch.file.path, pageIndices });
-    pendingPrint = { path: subset.path, next: batch.next, mode: 'manual' };
-    document.querySelector('#print-review-title').textContent = `${batch.next === 'even' ? '偶数页' : '奇数页'}打印预览`;
+    const selectedParity = parity === 0 ? '奇数页' : '偶数页';
+    pendingPrint = { path: subset.path, mode: 'manual' };
+    document.querySelector('#print-review-title').textContent = `${selectedParity}打印预览`;
     document.querySelector('#print-review-count').textContent = `本轮共 ${pageIndices.length} 页`;
     printReview.querySelector('iframe').src = subset.url || `file://${subset.path}`;
     printReview.showModal();
@@ -155,7 +169,7 @@ async function confirmPrint() {
   try {
     const mode = pendingPrint.mode;
     const result = await window.pdfApp.print({ pdfPath: pendingPrint.path, ...(mode === 'duplex' ? { duplexMode: 'longEdge' } : {}) });
-    if (result.success) { batch.next = mode === 'duplex' ? 'even' : batch.next === 'even' ? 'odd' : 'even'; printReview.close(); }
+    if (result.success) printReview.close();
     else if (result.reason) alert(`打印未完成：${result.reason}`);
   } catch (e) { alert(`无法打开系统打印窗口：${e.message}`); }
   finally { printing = false; draw(); }
@@ -176,6 +190,7 @@ document.querySelector('#preview-all').onclick = async () => {
   finally { button.disabled = false; button.textContent = '预览'; }
 };
 document.querySelector('#print-all').onclick = printAll;
+document.querySelector('#print-odd').onchange = draw;
 document.querySelector('#print-duplex').onclick = printDuplex;
 document.querySelector('#save-as').onclick = saveCombinedAs;
 document.querySelector('#cancel-print').onclick = () => printReview.close();

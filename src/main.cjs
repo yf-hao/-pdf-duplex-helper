@@ -20,25 +20,12 @@ ipcMain.handle('inspect-pdfs', async (_, paths) => Promise.all(paths.map(async (
 ipcMain.handle('read-pdf', async (_, filePath) => new Uint8Array(await fs.readFile(filePath)));
 ipcMain.handle('prepare-batch', async (_, documents) => {
   const merged = await PDFDocument.create();
-  const a4 = { width: 595.28, height: 841.89 };
   for (const document of documents) {
-    for (const jpegDataUrl of document.pages) {
-      const jpegBytes = Buffer.from(jpegDataUrl.split(',')[1], 'base64');
-      const embedded = await merged.embedJpg(jpegBytes);
-      const page = merged.addPage([a4.width, a4.height]);
-      const rotateToPortrait = embedded.width > embedded.height;
-      const fitWidth = rotateToPortrait ? embedded.height : embedded.width;
-      const fitHeight = rotateToPortrait ? embedded.width : embedded.height;
-      const scale = Math.min(a4.width / fitWidth, a4.height / fitHeight);
-      const width = embedded.width * scale;
-      const height = embedded.height * scale;
-      if (rotateToPortrait) {
-        page.drawImage(embedded, { x: (a4.width + height) / 2, y: (a4.height - width) / 2, width, height, rotate: degrees(90) });
-      } else {
-        page.drawImage(embedded, { x: (a4.width - width) / 2, y: (a4.height - height) / 2, width, height });
-      }
-    }
-    if (document.pages.length % 2) merged.addPage([a4.width, a4.height]);
+    const source = await PDFDocument.load(await fs.readFile(document.path));
+    const pageIndices = source.getPageIndices();
+    const copiedPages = await merged.copyPages(source, pageIndices);
+    for (const page of copiedPages) merged.addPage(page);
+    if (pageIndices.length % 2) merged.addPage([595.28, 841.89]);
   }
   const pageCount = merged.getPageCount();
   const outputPath = path.join(app.getPath('temp'), `autoprint-batch-${Date.now()}-${Math.random().toString(16).slice(2)}.pdf`);
@@ -65,7 +52,11 @@ ipcMain.handle('save-batch-as', async (_, sourcePath) => {
   return { canceled: false, filePath: result.filePath };
 });
 ipcMain.handle('print-pdf', async (event, { pdfPath, pageRanges, duplexMode }) => {
-  const printWin = new BrowserWindow({ show: false, webPreferences: { contextIsolation: true } });
+  const printWin = new BrowserWindow({ show: true, backgroundColor: '#ffffff', webPreferences: { contextIsolation: true } });
   await printWin.loadURL(pathToFileURL(pdfPath).href);
+  // Chromium's built-in PDF viewer can finish navigation before its pages are
+  // painted. Printing a hidden or not-yet-painted PDF window produces a blank
+  // first page on some macOS versions.
+  await new Promise((resolve) => setTimeout(resolve, 900));
   return new Promise((resolve) => printWin.webContents.print({ printBackground: true, pageSize: 'A4', landscape: false, ...(duplexMode ? { duplexMode } : {}), ...(pageRanges ? { pageRanges } : {}) }, (success, reason) => { printWin.close(); resolve({ success, reason }); }));
 });
